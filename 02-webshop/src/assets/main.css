@@ -8,7 +8,18 @@
 :root {
   --dark: #010736;
   --light: #fefefe;
-  --green: #12544F;
+  --red: #ba0101;
+  --orange: #eab410;
+  --green: #069e10;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  margin: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
 a,
@@ -19,21 +30,20 @@ a,
   padding: 3px;
 }
 
-/* @media (hover: hover) {
-  a:hover {
-    background-color: hsla(160, 100%, 37%, 0.2);
-  }
+.container {
+  position: relative;
+  margin: 0 auto;
+  max-width: 1280px;
 }
 
-@media (min-width: 1024px) {
-  body {
-    display: flex;
-    place-items: center;
-  }
+.text-red {
+  color: var(--red);
+}
 
-  #app {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    padding: 0 2rem;
-  }
-} */
+.text-orange {
+  color: var(--orange);
+}
+
+.text-green {
+  color: var(--green);
+}
