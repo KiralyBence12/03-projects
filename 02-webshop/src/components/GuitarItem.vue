@@ -28,7 +28,7 @@ defineProps({
       <GuitarPrice :price="guitar.price" />
       <GuitarRating :rating="guitar.rating" />
       <GuitarStock :stock="guitar.stock" />
-      <CartButton />
+      <CartButton :guitar="guitar" />
     </div>
   </div>
 </template>

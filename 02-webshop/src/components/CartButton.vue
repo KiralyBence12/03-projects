@@ -1,13 +1,39 @@
 <script setup>
+import { ref } from 'vue'
 
+defineProps({
+    guitar: {
+        type: Object,
+        required: true
+    }
+})
+
+watch (count, () => {
+    const minCount = 0
+    const maxCount = props.guitar.stock
+    if (count.value < minCount) {
+        count.value = minCount
+    } else if (count.value > maxCount) {
+        count.value = maxCount
+    }
+})
+
+const count = ref(0)
+
+function handleDecreaseCountClick() {
+    count.value -= 1
+}
+function handleIncreaseCountClick() {
+    count.value += 1
+}
 </script>
 
 <template>
     <div class="cart">
-        <button>-</button>
-        <input type="text" name="" id="" />
-        <button>+</button>
-        <button class="add-to-card">Add to cart</button>
+        <button @click="handleDecreaseCountClick()">-</button>
+        <input v-model="count" type="text" name="" id="" />
+        <button @click="handleIncreaseCountClick()">+</button>
+        <button class="add-to-card" @click="handleCartButtonClick()">Add to cart</button>
     </div>
 </template>
 
